@@ -1,6 +1,6 @@
 const RepairOrder = require("../models/RepairOrder");
 
-const mockOrders = [
+const defaultOrders = [
   new RepairOrder({
     id: 1,
     trackCode: "ST-2026-0042",
@@ -15,8 +15,14 @@ const mockOrders = [
   })
 ];
 
-async function findOrderByTrackCode(trackCode) {
-  return mockOrders.find((o) => o.trackCode === trackCode) || null;
+class OrderTrackingService {
+  constructor(orders = defaultOrders) {
+    this.orders = orders;
+  }
+
+  async findByTrackCode(trackCode) {
+    return this.orders.find((order) => order.trackCode === trackCode) ?? null;
+  }
 }
 
-module.exports = { findOrderByTrackCode };
+module.exports = { OrderTrackingService, findOrderByTrackCode: (code) => new OrderTrackingService().findByTrackCode(code) };
