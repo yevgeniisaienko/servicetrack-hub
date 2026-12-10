@@ -1,0 +1,19 @@
+{
+  "name": "servicetrack-hub",
+  "version": "0.1.0",
+  "description": "ServiceTrack repair tracking system",
+  "scripts": {
+    "test": "jest --coverage"
+  },
+  "jest": {
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ]
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
