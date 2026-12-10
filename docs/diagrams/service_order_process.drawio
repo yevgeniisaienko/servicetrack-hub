@@ -1,0 +1,99 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T15:45:00.000Z" agent="ServiceTrack" version="24.0.0" type="device">
+  <diagram id="ServiceTrack_BPMN" name="Обробка заявки на ремонт">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool_client" value="Клієнт" style="swimlane;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=30;horizontalStack=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1380" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c_start" value="Виявлено несправність" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="pool_client">
+          <mxGeometry x="60" y="50" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_t1" value="Передати пристрій у сервіс" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool_client">
+          <mxGeometry x="150" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_t2" value="Відстежити статус за трек-кодом" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool_client">
+          <mxGeometry x="410" y="40" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_t3" value="Отримати пристрій" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool_client">
+          <mxGeometry x="1120" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_end" value="Замовлення завершено" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=3;" vertex="1" parent="pool_client">
+          <mxGeometry x="1310" y="50" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_center" value="Сервісний центр ServiceTrack" style="swimlane;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=30;horizontalStack=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="1380" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_admin" value="Адміністратор" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool_center">
+          <mxGeometry x="30" y="0" width="1350" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="a_start" value="Отримано пристрій" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="lane_admin">
+          <mxGeometry x="50" y="50" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t1" value="Зареєструвати нову заявку" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="lane_admin">
+          <mxGeometry x="140" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t2" value="Призначити майстра" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="lane_admin">
+          <mxGeometry x="460" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t3" value="Видати пристрій клієнту" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="lane_admin">
+          <mxGeometry x="1090" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a_end" value="Заявку закрито" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=3;" vertex="1" parent="lane_admin">
+          <mxGeometry x="1280" y="50" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sys" value="Система ServiceTrack" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool_center">
+          <mxGeometry x="30" y="140" width="1350" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s_t1" value="Згенерувати трек-код" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="lane_sys">
+          <mxGeometry x="300" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s_t2" value="Оновити статус та історію" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="lane_sys">
+          <mxGeometry x="910" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s_t3" value="Надіслати сповіщення" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="lane_sys">
+          <mxGeometry x="1090" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_master" value="Майстер" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="pool_center">
+          <mxGeometry x="30" y="280" width="1350" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="m_t1" value="Провести діагностику" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="lane_master">
+          <mxGeometry x="460" y="70" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gw1" value="Ремонт погоджено?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="lane_master">
+          <mxGeometry x="640" y="70" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m_t2" value="Виконати ремонт і додати запчастини" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="lane_master">
+          <mxGeometry x="740" y="20" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m_t3" value="Підготувати пристрій до повернення" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="lane_master">
+          <mxGeometry x="740" y="120" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gw2" value="X" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="lane_master">
+          <mxGeometry x="930" y="70" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sf_c1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_client" source="c_start" target="c_t1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_c2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_client" source="c_t1" target="c_t2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_c3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_client" source="c_t2" target="c_t3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_c4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_client" source="c_t3" target="c_end"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="a_start" target="a_t1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="a_t1" target="s_t1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="s_t1" target="a_t2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="a_t2" target="m_t1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="m_t1" target="gw1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_y" value="Так" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="gw1" target="m_t2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_n" value="Ні" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="gw1" target="m_t3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="m_t2" target="gw2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="m_t3" target="gw2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="gw2" target="s_t2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_9" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="s_t2" target="s_t3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_10" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="s_t3" target="a_t3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sf_11" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="pool_center" source="a_t3" target="a_end"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="mf_1" value="Пристрій і контакти" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;startArrow=oval;startFill=0;endArrow=open;endFill=0;" edge="1" parent="1" source="c_t1" target="a_start"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="mf_2" value="Трек-код заявки" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;startArrow=oval;startFill=0;endArrow=open;endFill=0;" edge="1" parent="1" source="s_t1" target="c_t2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="mf_3" value="Сповіщення про готовність" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;startArrow=oval;startFill=0;endArrow=open;endFill=0;" edge="1" parent="1" source="s_t3" target="c_t3"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
