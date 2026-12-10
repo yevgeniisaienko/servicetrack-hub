@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Гість" as Guest
+actor "Клієнт" as Client
+actor "Майстер" as Tech
+actor "Адміністратор" as Admin
+
+rectangle "Система ServiceTrack" {
+  usecase "Перевірити статус за трек-кодом" as UC1
+  usecase "Зареєструватись" as UC2
+  usecase "Увійти в систему" as UC3
+  usecase "Переглянути історію замовлень" as UC4
+  usecase "Переглянути акт діагностики та кошторис" as UC5
+  usecase "Погодити або відхилити ремонт" as UC6
+  usecase "Переглянути чергу призначених заявок" as UC7
+  usecase "Змінити статус ремонту і додати коментар" as UC8
+  usecase "Додати роботи та запчастини" as UC9
+  usecase "Створити нову заявку" as UC10
+  usecase "Призначити відповідального майстра" as UC11
+  usecase "Згенерувати трек-код" as UC12
+}
+
+Guest --> UC1
+Guest --> UC2
+
+Client --> UC3
+Client --> UC4
+Client --> UC5
+Client --> UC6
+
+Tech --> UC3
+Tech --> UC7
+Tech --> UC8
+Tech --> UC9
+
+Admin --> UC3
+Admin --> UC10
+Admin --> UC11
+
+UC10 ..> UC12 : <<include>>
+UC4 ..> UC3 : <<include>>
+UC7 ..> UC3 : <<include>>
+UC6 ..> UC5 : <<extend>>
+@enduml

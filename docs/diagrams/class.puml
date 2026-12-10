@@ -1,0 +1,99 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum OrderStatus {
+  ACCEPTED
+  DIAGNOSTICS
+  IN_REPAIR
+  WAITING_PART
+  READY
+  DELIVERED
+  CANCELLED
+}
+
+abstract class User {
+  -id : Long
+  -fullName : String
+  -email : String
+  -passwordHash : String
+  -phone : String
+  +login() : boolean
+  +logout() : void
+}
+
+class Client {
+  -address : String
+  +viewOrders() : List<RepairOrder>
+  +approveRepair(orderId : Long) : void
+}
+
+class Technician {
+  -specialization : String
+  +getAssignedOrders() : List<RepairOrder>
+  +updateStatus(orderId : Long, status : OrderStatus) : void
+}
+
+class Admin {
+  +createOrder(data : OrderDTO) : RepairOrder
+  +assignTechnician(orderId : Long, techId : Long) : void
+}
+
+class RepairOrder {
+  -id : Long
+  -trackCode : String
+  -deviceModel : String
+  -serialNumber : String
+  -issueDescription : String
+  -status : OrderStatus
+  -createdAt : DateTime
+  +generateTrackCode() : String
+  +calculateTotal() : Decimal
+}
+
+class DiagnosticReport {
+  -id : Long
+  -findings : String
+  -laborCost : Decimal
+  -isApproved : boolean
+  +calculateEstimate() : Decimal
+}
+
+class RepairPart {
+  -id : Long
+  -name : String
+  -quantity : int
+  -unitPrice : Decimal
+  +getSubtotal() : Decimal
+}
+
+class StatusHistory {
+  -id : Long
+  -status : OrderStatus
+  -comment : String
+  -changedAt : DateTime
+}
+
+class Notification {
+  -id : Long
+  -channel : String
+  -message : String
+  -sentAt : DateTime
+  +send() : boolean
+}
+
+User <|-- Client
+User <|-- Technician
+User <|-- Admin
+
+Client "1" --> "0..*" RepairOrder : оформлює
+Technician "1" --> "0..*" RepairOrder : виконує
+Admin "1" --> "0..*" RepairOrder : реєструє
+RepairOrder "1" --> "0..*" Notification : ініціює
+
+RepairOrder "1" *-- "1..*" StatusHistory : містить
+RepairOrder "1" *-- "0..1" DiagnosticReport : має акт
+DiagnosticReport "1" o-- "0..*" RepairPart : включає
+
+RepairOrder ..> OrderStatus : використовує
+StatusHistory ..> OrderStatus : фіксує
+@enduml

@@ -1,0 +1,56 @@
+@startuml
+actor "Клієнт" as Client
+participant "Веб-інтерфейс" as UI
+participant "OrderController" as Ctrl
+participant "OrderService" as Svc
+database "PostgreSQL" as DB
+participant "NotificationService" as Notify
+
+Client -> UI : Переглядає акт діагностики та кошторис
+UI -> Ctrl : GET /api/orders/{trackCode}/diagnostics
+activate Ctrl
+Ctrl -> Svc : getDiagnosticReport(trackCode)
+activate Svc
+Svc -> DB : SELECT * FROM diagnostic_reports
+DB --> Svc : Дані акту та вартість
+Svc --> Ctrl : DiagnosticDTO
+deactivate Svc
+Ctrl --> UI : 200 OK (кошторис)
+deactivate Ctrl
+UI --> Client : Відображає кошторис ремонту
+
+Client -> UI : Надсилає рішення щодо ремонту
+UI -> Ctrl : POST /api/orders/{trackCode}/decision
+activate Ctrl
+Ctrl -> Svc : processClientDecision(trackCode, approved)
+activate Svc
+
+alt Ремонт погоджено клієнтом
+  Svc -> DB : UPDATE repair_orders SET status = 'IN_REPAIR'
+  DB --> Svc : Оновлено
+  Svc -> DB : INSERT INTO status_history ('У ремонті')
+  DB --> Svc : Збережено
+  Svc -> Notify : sendNotification(clientEmail, "Ремонт розпочато")
+  activate Notify
+  Notify --> Svc : Надіслано
+  deactivate Notify
+  Svc --> Ctrl : Статус IN_REPAIR
+  Ctrl --> UI : 200 OK (Ремонт погоджено)
+  UI --> Client : Підтвердження запуску ремонту
+else Ремонт відхилено клієнтом
+  Svc -> DB : UPDATE repair_orders SET status = 'READY'
+  DB --> Svc : Оновлено
+  Svc -> DB : INSERT INTO status_history ('Повернення без ремонту')
+  DB --> Svc : Збережено
+  Svc -> Notify : sendNotification(clientEmail, "Пристрій готовий до видачі")
+  activate Notify
+  Notify --> Svc : Надіслано
+  deactivate Notify
+  Svc --> Ctrl : Статус READY
+  Ctrl --> UI : 200 OK (Підготовлено до повернення)
+  UI --> Client : Повідомлення про повернення пристрою
+end
+
+deactivate Svc
+deactivate Ctrl
+@enduml
