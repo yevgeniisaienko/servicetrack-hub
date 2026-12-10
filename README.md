@@ -1,5 +1,8 @@
 # servicetrack-hub
 
+[https://github.com/yevgeniisaienko/servicetrack-hub/actions/workflows/ci.yml/badge.svg]
+
+
 ## Architecture
 
 Архітектуру системи **ServiceTrack** змодельовано за допомогою UML 2.5 діаграм у нотації PlantUML:
