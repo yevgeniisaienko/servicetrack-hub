@@ -1,5 +1,6 @@
 const { normalizeTrackCode, isValidTrackCode } = require("../utils/trackCodeValidator");
-const { findOrderByTrackCode } = require("../services/orderTrackingService");
+const { OrderTrackingService } = require("../services/orderTrackingService");
+const { HTTP_STATUS, ERROR_MESSAGES } = require("../constants/httpConstants");
 
 function toPublicOrderDto(order) {
   return {
@@ -11,20 +12,25 @@ function toPublicOrderDto(order) {
   };
 }
 
-async function getOrderStatus(req, res) {
-  try {
-    const normalized = normalizeTrackCode(req.params.trackCode);
-    if (!isValidTrackCode(normalized)) {
-      return res.status(400).json({ error: "Invalid track code format" });
+function createOrderTrackingController(trackingService = new OrderTrackingService()) {
+  return async function getOrderStatus(req, res) {
+    try {
+      const normalized = normalizeTrackCode(req.params.trackCode);
+      if (!isValidTrackCode(normalized)) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: ERROR_MESSAGES.INVALID_TRACK_CODE });
+      }
+      const order = await trackingService.findByTrackCode(normalized);
+      if (!order) {
+        return res.status(HTTP_STATUS.NOT_FOUND).json({ error: ERROR_MESSAGES.ORDER_NOT_FOUND });
+      }
+      return res.status(HTTP_STATUS.OK).json(toPublicOrderDto(order));
+    } catch (err) {
+      return res.status(HTTP_STATUS.INTERNAL_ERROR).json({ error: ERROR_MESSAGES.INTERNAL_ERROR });
     }
-    const order = await findOrderByTrackCode(normalized);
-    if (!order) {
-      return res.status(404).json({ error: "Order not found" });
-    }
-    return res.status(200).json(toPublicOrderDto(order));
-  } catch (err) {
-    return res.status(500).json({ error: "Internal server error" });
-  }
+  };
 }
 
-module.exports = { getOrderStatus };
+module.exports = {
+  createOrderTrackingController,
+  getOrderStatus: createOrderTrackingController()
+};
